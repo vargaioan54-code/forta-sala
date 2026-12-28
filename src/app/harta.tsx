@@ -78,7 +78,8 @@ export default function Harta() {
           <View style={st.legenda}>
             <Text style={st.legendaText}>Mai închis = antrenat mai puțin</Text>
             <View style={st.gradient}>
-              {[0.15, 0.35, 0.55, 0.75, 1].map((o) => (
+              {/* aceleași opacități ca pe desen: 0.35 la zero antrenamente, 1 la maxim */}
+              {[0.35, 0.51, 0.68, 0.84, 1].map((o) => (
                 <View
                   key={o}
                   style={[st.gradientCelula, { backgroundColor: culori.cardRidicat, opacity: o }]}
@@ -220,7 +221,13 @@ const st = StyleSheet.create({
   legenda: { alignItems: 'center', gap: spatii.xs },
   legendaText: { ...text.eticheta, fontSize: 10 },
   gradient: { flexDirection: 'row', gap: 2 },
-  gradientCelula: { width: 22, height: 6, borderRadius: 3 },
+  gradientCelula: {
+    width: 22,
+    height: 6,
+    borderRadius: 3,
+    borderWidth: 1,
+    borderColor: culori.marginePuternica,
+  },
 
   hint: { ...text.mic, fontSize: 12, textAlign: 'center' },
   listaGrupe: { flexDirection: 'row', flexWrap: 'wrap', gap: spatii.s },

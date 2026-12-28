@@ -9,7 +9,7 @@ import { dupaId } from '@/date/exercitii';
 import { NUME_GRUPA, dataLizibila } from '@/date/taxonomie';
 import { GrupaId, RecordPersonal, Sesiune } from '@/date/tipuri';
 import { formatMinute, repetariTotale, seturiFinalizate, unuRM, volumSesiune } from '@/logica/sesiune';
-import { comparaCuAnterioare, formatNumar } from '@/logica/statistici';
+import { comparaCuAnterioare, formatNumar, plural } from '@/logica/statistici';
 import {
   formatGreutate,
   formatVolum,
@@ -89,11 +89,14 @@ export default function Rezumat() {
     setSalvat(true);
   }
 
+  const nrExercitii = sesiune.exercitii.length;
+  const nrSeturi = seturiFinalizate(sesiune);
+  const nrRepetari = repetariTotale(sesiune);
   const cifre = [
     { v: formatMinute(sesiune.durataSec), e: 'durată' },
-    { v: formatNumar(sesiune.exercitii.length), e: 'exerciții' },
-    { v: formatNumar(seturiFinalizate(sesiune)), e: 'seturi' },
-    { v: formatNumar(repetariTotale(sesiune)), e: 'repetări' },
+    { v: formatNumar(nrExercitii), e: nrExercitii === 1 ? 'exercițiu' : 'exerciții' },
+    { v: formatNumar(nrSeturi), e: nrSeturi === 1 ? 'set' : 'seturi' },
+    { v: formatNumar(nrRepetari), e: nrRepetari === 1 ? 'repetare' : 'repetări' },
   ];
 
   return (
@@ -134,8 +137,10 @@ export default function Rezumat() {
               />
               <Text style={st.comparatieText}>
                 {comparatie.diferentaProcent >= 0 ? '+' : ''}
-                {comparatie.diferentaProcent}% față de media celor{' '}
-                {comparatie.cateAnterioare} antrenamente „{sesiune.nume}" anterioare
+                {comparatie.diferentaProcent}%{' '}
+                {comparatie.cateAnterioare === 1
+                  ? `față de antrenamentul „${sesiune.nume}” anterior`
+                  : `față de media celor ${plural(comparatie.cateAnterioare, 'antrenament', 'antrenamente')} „${sesiune.nume}” anterioare`}
               </Text>
             </View>
           ) : null}
@@ -205,7 +210,7 @@ export default function Rezumat() {
                       .map((s) => `${greutateScurta(s.greutate, unitati)}×${s.repetari}`)
                       .join(', ')}
                   </Text>
-                  {e.notita ? <Text style={st.exNotita}>„{e.notita}"</Text> : null}
+                  {e.notita ? <Text style={st.exNotita}>„{e.notita}”</Text> : null}
                 </View>
                 {cel ? (
                   <Text style={st.exCel}>{formatGreutate(cel.greutate, unitati)}</Text>

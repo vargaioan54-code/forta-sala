@@ -4,11 +4,13 @@ import { ColorValue, Platform } from 'react-native';
 
 import { culori } from '@/tema';
 
-const icona =
-  (nume: keyof typeof Ionicons.glyphMap) =>
-  ({ color, size }: { color: ColorValue; size: number }) => (
+const icona = (nume: keyof typeof Ionicons.glyphMap) => {
+  const Icona = ({ color, size }: { color: ColorValue; size: number }) => (
     <Ionicons name={nume} size={size} color={color as string} />
   );
+  Icona.displayName = `Icona(${nume})`;
+  return Icona;
+};
 
 export default function AsezareTaburi() {
   return (

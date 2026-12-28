@@ -33,6 +33,12 @@ yarn-error.*
 # local env files
 .env*.local
 
+# artefacte de testare în browser
+.playwright-mcp/
+
+# raport ESLint intermediar pentru scripts/lint-sumar.mjs
+.lint.json
+
 # typescript
 *.tsbuildinfo
 

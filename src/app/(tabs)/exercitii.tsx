@@ -24,7 +24,9 @@ export default function Exercitii() {
   const router = useRouter();
   const { date, reincarca } = useDepozit((d) => d.favorite);
   useFocusEffect(useCallback(() => reincarca(), [reincarca]));
-  const favorite = date ?? [];
+  // `date ?? []` ar produce un array nou la fiecare render și ar invalida
+  // degeaba useMemo-ul listei filtrate (155 de exerciții).
+  const favorite = useMemo(() => date ?? [], [date]);
 
   const [cautare, setCautare] = useState('');
   const [grupa, setGrupa] = useState<GrupaId | null>(null);

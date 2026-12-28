@@ -158,7 +158,7 @@ export async function notificaRecord(
 }
 
 export async function notificaActualizarePlan(numePlan: string) {
-  await trimite('actualizarePlan', 'Plan actualizat', `„${numePlan}" e acum planul tău activ.`);
+  await trimite('actualizarePlan', 'Plan actualizat', `„${numePlan}” e acum planul tău activ.`);
 }
 
 export async function anuleazaTot() {

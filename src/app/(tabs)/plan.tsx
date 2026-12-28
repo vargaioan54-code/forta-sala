@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { scrie, useDepozit } from '@/date/depozit';
@@ -11,18 +11,7 @@ import { notificaActualizarePlan, programeazaReamintiri } from '@/logica/notific
 import { duplicaPlan, durataEstimataMin, genereazaPlan, grupeDinZi, planGol } from '@/logica/plan';
 import { culori, raze, spatii, text as T } from '@/tema';
 import { Buton, Card, Eticheta, Gol, Incarcare } from '@/ui';
-
-const confirma = (titlu: string, mesaj: string, laDa: () => void) => {
-  if (Platform.OS === 'web') {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`${titlu}\n\n${mesaj}`)) laDa();
-    return;
-  }
-  Alert.alert(titlu, mesaj, [
-    { text: 'Renunță', style: 'cancel' },
-    { text: 'Da', style: 'destructive', onPress: laDa },
-  ]);
-};
+import { confirma } from '@/ui/confirma';
 
 export default function PlanTab() {
   const router = useRouter();
@@ -77,7 +66,7 @@ export default function PlanTab() {
   }
 
   function sterge(p: Plan) {
-    confirma('Ștergi planul?', `„${p.nume}" va fi eliminat definitiv.`, async () => {
+    confirma('Ștergi planul?', `„${p.nume}” va fi eliminat definitiv.`, async () => {
       await scrie((d) => {
         const ramase = d.planuri.filter((x) => x.id !== p.id);
         if (p.activ && ramase.length) ramase[0] = { ...ramase[0], activ: true };

@@ -1,56 +1,227 @@
-# Welcome to your Expo app 👋
+# FORȚĂ — asistent personal de sală
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicație mobilă de antrenament în limba română. Plan propriu, bibliotecă de
+exerciții documentate, antrenament live cu cronometru de pauză, statistici
+calculate din date reale și un antrenor care răspunde la întrebări. Funcționează
+complet offline — toate datele stau pe telefon.
 
-## Get started
+Android și iOS, via Expo. Temă întunecată, accent `#B8F525`.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Pornire rapidă
 
 ```bash
-npm run reset-project
+npm install
+npm start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Apoi din meniul Expo: `a` pentru Android, `i` pentru iOS, `w` pentru browser.
+Pe telefon fizic, scanează codul QR cu aplicația **Expo Go**.
 
-### Other setup steps
+Comenzi disponibile:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Comandă | Ce face |
+|---|---|
+| `npm start` | pornește serverul de dezvoltare Expo |
+| `npm run android` | pornește direct pe emulator/telefon Android |
+| `npm run ios` | pornește direct pe simulator iOS (doar macOS) |
+| `npm run web` | pornește în browser la `http://localhost:8081` |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | verificare de tipuri |
+| `node scripts/verifica-poze.mjs` | verifică pe CDN toate pozele din bibliotecă |
 
-## Learn more
+> Pe rețelele care rezolvă jsDelivr pe IPv6, scripturile care fac `fetch`
+> trebuie rulate cu `node --dns-result-order=ipv4first`, altfel conexiunea
+> expiră.
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Configurare
 
-## Join the community
+Nu e nevoie de nicio variabilă de mediu pentru a folosi aplicația. Toate
+funcționalitățile — plan, antrenament, istoric, statistici, hartă musculară,
+antrenorul — merg fără cont, fără server și fără internet.
 
-Join our community of developers creating universal apps.
+**Opțional**, pentru răspunsuri de antrenor generate de un model de limbaj în
+loc de motorul local, creează `.env.local`:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+EXPO_PUBLIC_ANTHROPIC_API_KEY=sk-ant-...
+```
+
+Fără această cheie, ecranul Antrenor folosește motorul local din
+`src/logica/antrenor.ts`, care răspunde din datele reale ale utilizatorului
+(istoric, recorduri, volum, frecvență). Nu există nicio funcționalitate blocată
+în spatele cheii și **niciun serviciu plătit nu este apelat implicit**.
+
+Nu pune chei în `app.json` — orice variabilă `EXPO_PUBLIC_*` ajunge în pachetul
+compilat, deci cheia e vizibilă oricui despachetează APK-ul. Pentru distribuție
+publică, apelul ar trebui mutat în spatele unui server propriu.
+
+---
+
+## Arhitectură
+
+```
+src/
+  app/                  ecrane (expo-router, rutare pe fișiere)
+    (tabs)/             cele 4 taburi: index, plan, exercitii, progres
+      _layout.tsx       bara de navigație de jos
+    antrenament.tsx     antrenament live
+    rezumat/[id].tsx    rezumat după finalizare
+    plan/[id].tsx       editor de plan
+    exercitiu/[id].tsx  fișa unui exercițiu
+    harta.tsx           hartă musculară
+    antrenor.tsx        antrenor (local sau AI)
+    profil.tsx          profil, preferințe, export date
+    onboarding.tsx      configurare la prima pornire
+    istoric.tsx  recorduri.tsx  masuratori.tsx
+  date/
+    depozit.ts          persistență (singurul loc care atinge storage-ul)
+    tipuri.ts           tipurile de date + valorile implicite
+    taxonomie.ts        grupe, echipamente, niveluri, formatare de date
+    exercitii/          biblioteca: index.ts + lot1..lot4.ts
+  logica/
+    plan.ts             generare și manipulare de planuri
+    sesiune.ts          ciclul de viață al unui antrenament
+    statistici.ts       agregări pentru ecranul Progres
+    unitati.ts          conversii kg/lbs și formatare
+    notificari.ts       programare notificări locale
+    antrenor.ts         motor local de răspunsuri + apel AI opțional
+  ui/                   componente reutilizabile, hartă corp, grafice
+  tema/                 culori, spațieri, raze, stiluri de text
+```
+
+### Date și persistență
+
+Tot accesul la date trece prin `src/date/depozit.ts`. Nimic altceva din
+aplicație nu știe unde sau cum sunt stocate datele.
+
+- Backend: `@react-native-async-storage/async-storage`, o singură cheie
+  (`forta.depozit`) care ține întregul document `Depozit`.
+- Versionare: câmpul `versiune` plus o hartă `migratii`, astfel încât un
+  document vechi să poată fi adus la zi la citire.
+- Scriere: `scrie(transforma)` primește o funcție pură `Depozit => Depozit` și
+  returnează documentul nou. Nu există mutații pe loc.
+- Citire în componente: `useDepozit(selector)` → `{ date, gata, reincarca }`.
+  Ecranele care trebuie să se împrospăteze la revenire folosesc
+  `useFocusEffect(useCallback(() => reincarca(), [reincarca]))`.
+
+Forma datelor (`src/date/tipuri.ts`) urmează o schemă normalizată: `profil`,
+`preferinte`, `favorite`, `planuri` (cu `zile` → `exercitii`), `sesiuni` (cu
+`exercitii` → `seturi`), `recorduri`, `masuratori`, `poze` și `sesiuneActiva`.
+
+> **Abatere de la specificație:** cerința inițială menționa SQLite.
+> Implementarea folosește AsyncStorage. Motivul și planul de migrare sunt în
+> [PROGRESS.md](PROGRESS.md).
+
+### Unități de măsură
+
+Greutățile sunt **întotdeauna stocate în kilograme**. Conversia se face doar la
+afișare și la citirea câmpurilor de intrare (`src/logica/unitati.ts`). Astfel
+istoricul rămâne comparabil când utilizatorul schimbă între kg și lbs din
+Profil. `LB_PE_KG = 2.2046226218`.
+
+### Biblioteca de exerciții
+
+155 de exerciții în 16 grupe musculare, fiecare cu poziție inițială și finală,
+mușchi primari și secundari, echipament, nivel, pași de execuție, tehnică,
+respirație, greșeli frecvente, siguranță și alternative.
+
+Pozele vin de la [free-exercise-db](https://github.com/yuhonas/free-exercise-db)
+(domeniu public), servite prin jsDelivr. Nu sunt incluse în pachet; se încarcă
+la cerere și se păstrează în cache pe disc (`expo-image`, `cachePolicy="disk"`).
+`scripts/verifica-poze.mjs` validează toate cele 310 de adrese.
+
+### Limba română în interfață
+
+Două reguli sunt centralizate, pentru că se greșesc ușor:
+
+- **Numerale:** „5 antrenamente” dar „21 de antrenamente”. Particula „de” apare
+  doar când ultimele două cifre sunt 0 sau între 20 și 99 — vezi `plural()` din
+  `src/logica/statistici.ts`.
+- **Numere:** virgulă la zecimale, punct la mii (`82,5 kg`, `5.512 lb`) —
+  `formatZecimal()` și `formatNumar()`.
+
+---
+
+## Compilare pentru telefon
+
+### Android — APK sau AAB
+
+```bash
+npm install -g eas-cli
+eas login
+eas build:configure
+```
+
+APK instalabil direct (recomandat pentru test pe telefonul propriu):
+
+```bash
+eas build --platform android --profile preview
+```
+
+AAB pentru Google Play:
+
+```bash
+eas build --platform android --profile production
+```
+
+Build-ul rulează în cloud; la final primești un link de descărcare. Contul
+gratuit Expo include un număr limitat de build-uri pe lună.
+
+Pentru compilare locală, fără cloud (necesită Android SDK și Java 17):
+
+```bash
+npx expo prebuild --platform android
+cd android && ./gradlew assembleRelease
+```
+
+APK-ul rezultă în `android/app/build/outputs/apk/release/`.
+
+Identificatorul aplicației este `ro.ioanvarga.sala` (`app.json` →
+`android.package`). Schimbă-l dacă publici sub alt cont.
+
+### iOS
+
+```bash
+eas build --platform ios --profile production
+```
+
+Necesită un cont Apple Developer plătit. Compilarea locală pentru iOS merge doar
+pe macOS cu Xcode instalat.
+
+### Publicare în Google Play
+
+1. Cont Google Play Console (taxă unică de înregistrare).
+2. Creează aplicația, completează fișa magazinului: nume, descriere scurtă și
+   lungă, pictogramă 512×512, imagine de prezentare 1024×500, minimum 2
+   capturi de ecran per format.
+3. Completează chestionarul de confidențialitate. **Aplicația nu colectează și
+   nu trimite date** — toate informațiile rămân pe dispozitiv. Dacă activezi
+   cheia AI, întrebările scrise de utilizator sunt trimise către furnizorul
+   modelului și acest lucru trebuie declarat.
+4. Încarcă AAB-ul pe un canal de testare internă, verifică, apoi promovează în
+   producție.
+5. `eas submit --platform android` automatizează încărcarea.
+
+### Publicare în App Store
+
+1. Cont Apple Developer, apoi înregistrează aplicația în App Store Connect.
+2. Completează fișa, capturi pentru 6.7" și 5.5", politică de confidențialitate.
+3. `eas submit --platform ios` încarcă build-ul.
+4. Trimite spre verificare din App Store Connect.
+
+---
+
+## Stare și teste
+
+Etapele implementate, problemele găsite și rezolvate, abaterile de la
+specificație și raportul de testare sunt în [PROGRESS.md](PROGRESS.md).
+
+## Licență
+
+`LICENSE` provine din șablonul `create-expo-app` (MIT, Expo / 650 Industries) și
+acoperă codul de pornire, nu conținutul adăugat ulterior. Datele și pozele
+exercițiilor provin din free-exercise-db, aflat în domeniu public (Unlicense).

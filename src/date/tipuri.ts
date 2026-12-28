@@ -148,7 +148,12 @@ export type Sesiune = {
   data: string;
   inceputLa: string;
   terminatLa: string | null;
+  /** Timp efectiv de antrenament, fără intervalele de pauză. */
   durataSec: number;
+  /** Total secunde petrecute pe pauză, în pauzele deja încheiate. */
+  pauzaTotalaSec: number;
+  /** Momentul în care a început pauza curentă, sau null dacă nu e pe pauză. */
+  pauzaDeLa: string | null;
   exercitii: ExercitiuSesiune[];
   dificultate: number | null;
   energie: number | null;
@@ -217,7 +222,7 @@ export const PREFERINTE_IMPLICITE: Preferinte = {
 };
 
 export const DEPOZIT_GOL: Depozit = {
-  versiune: 1,
+  versiune: 2,
   profil: null,
   preferinte: PREFERINTE_IMPLICITE,
   favorite: [],

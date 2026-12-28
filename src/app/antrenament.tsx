@@ -4,7 +4,6 @@ import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Alert,
   Modal,
   Platform,
   Pressable,
@@ -22,6 +21,8 @@ import { NUME_GRUPA } from '@/date/taxonomie';
 import { Sesiune, SetEfectuat } from '@/date/tipuri';
 import { anuleaza, programeazaFinalPauza } from '@/logica/notificari';
 import {
+  comutaPauza,
+  durataActiva,
   exercitiuSesiuneNou,
   finalizeazaSesiune,
   formatDurata,
@@ -43,18 +44,7 @@ import {
 import { culori, raze, spatii, text as T } from '@/tema';
 import { BaraProgres, Buton, Card, Eticheta, Incarcare, Segmente } from '@/ui';
 import AlegeExercitiu from '@/ui/alege-exercitiu';
-
-const confirma = (titlu: string, mesaj: string, laDa: () => void) => {
-  if (Platform.OS === 'web') {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`${titlu}\n\n${mesaj}`)) laDa();
-    return;
-  }
-  Alert.alert(titlu, mesaj, [
-    { text: 'Renunță', style: 'cancel' },
-    { text: 'Da', style: 'destructive', onPress: laDa },
-  ]);
-};
+import { confirma } from '@/ui/confirma';
 
 const vibreaza = (tip: 'usor' | 'succes' | 'alerta') => {
   if (Platform.OS === 'web') return;
@@ -75,9 +65,10 @@ export default function Antrenament() {
   const [sesiune, setSesiune] = useState<Sesiune | null>(null);
   const [gata, setGata] = useState(false);
   const [index, setIndex] = useState(0);
-  const [pauzaRamasa, setPauzaRamasa] = useState<number | null>(null);
-  const [cronometru, setCronometru] = useState(0);
-  const [inPauza, setInPauza] = useState(false);
+  // Momentul (epoch ms) la care se termină pauza dintre seturi. Ținem capătul,
+  // nu secundele rămase, ca numărătoarea să nu derapeze dacă ecranul e înghețat.
+  const [pauzaExpira, setPauzaExpira] = useState<number | null>(null);
+  const [acum, setAcum] = useState(() => Date.now());
   const [alegeDeschis, setAlegeDeschis] = useState(false);
   const [inlocuieste, setInlocuieste] = useState(false);
   const [notitaDeschisa, setNotitaDeschisa] = useState(false);
@@ -87,7 +78,7 @@ export default function Antrenament() {
   const [tastat, setTastat] = useState<Record<string, string>>({});
   const unitati = useUnitati();
 
-  const anterioare = useRef<Sesiune[]>([]);
+  const [sesiuniAnterioare, setSesiuniAnterioare] = useState<Sesiune[]>([]);
   const notificarePauza = useRef<string | null>(null);
 
   // pornire sau reluare
@@ -96,7 +87,8 @@ export default function Antrenament() {
     (async () => {
       const d = await citeste();
       if (anulat) return;
-      anterioare.current = d.sesiuni.filter((s) => s.finalizata);
+      const finalizate = d.sesiuni.filter((s) => s.finalizata);
+      setSesiuniAnterioare(finalizate);
       setVibratieActiva(d.preferinte.vibratieLaPauza);
 
       if (d.sesiuneActiva) {
@@ -110,7 +102,7 @@ export default function Antrenament() {
       } else {
         const plan = d.planuri.find((p) => p.id === planId);
         const zi = plan?.zile.find((z) => z.id === ziId);
-        noua = plan && zi ? sesiuneDinZi(plan, zi, anterioare.current) : sesiuneLibera();
+        noua = plan && zi ? sesiuneDinZi(plan, zi, finalizate) : sesiuneLibera();
       }
       await salveazaSesiuneActiva(noua);
       setSesiune(noua);
@@ -121,27 +113,25 @@ export default function Antrenament() {
     };
   }, [planId, ziId, liber]);
 
-  // cronometrul sesiunii
+  // Un singur puls de o secundă; ambele cronometre se recalculează din el.
   useEffect(() => {
-    if (!sesiune || inPauza) return;
-    const t = setInterval(() => {
-      setCronometru(Math.round((Date.now() - Date.parse(sesiune.inceputLa)) / 1000));
-    }, 1000);
+    const t = setInterval(() => setAcum(Date.now()), 1000);
     return () => clearInterval(t);
-  }, [sesiune, inPauza]);
+  }, []);
 
-  // cronometrul de pauză între seturi
+  // Sfârșitul pauzei dintre seturi: un singur temporizator pe capătul pauzei.
   useEffect(() => {
-    if (pauzaRamasa === null) return;
-    if (pauzaRamasa <= 0) {
-      if (vibratieActiva) vibreaza('alerta');
-      setPauzaRamasa(null);
-      notificarePauza.current = null;
-      return;
-    }
-    const t = setTimeout(() => setPauzaRamasa((p) => (p === null ? null : p - 1)), 1000);
+    if (pauzaExpira === null) return;
+    const t = setTimeout(
+      () => {
+        if (vibratieActiva) vibreaza('alerta');
+        notificarePauza.current = null;
+        setPauzaExpira(null);
+      },
+      Math.max(0, pauzaExpira - Date.now()),
+    );
     return () => clearTimeout(t);
-  }, [pauzaRamasa, vibratieActiva]);
+  }, [pauzaExpira, vibratieActiva]);
 
   const salveaza = useCallback(async (s: Sesiune) => {
     setSesiune(s);
@@ -151,10 +141,14 @@ export default function Antrenament() {
   const exercitiu = sesiune?.exercitii[index] ?? null;
   const def = exercitiu ? dupaId(exercitiu.exercitiuId) : null;
   const ultima = useMemo(
-    () =>
-      exercitiu ? ultimaGreutate(anterioare.current, exercitiu.exercitiuId) : null,
-    [exercitiu],
+    () => (exercitiu ? ultimaGreutate(sesiuniAnterioare, exercitiu.exercitiuId) : null),
+    [exercitiu, sesiuniAnterioare],
   );
+
+  const inPauza = Boolean(sesiune?.pauzaDeLa);
+  const cronometru = sesiune ? durataActiva(sesiune, acum) : 0;
+  const pauzaRamasa =
+    pauzaExpira === null ? null : Math.max(0, Math.round((pauzaExpira - acum) / 1000));
 
   if (!gata || !sesiune) return <Incarcare mesaj="Pregătim antrenamentul" />;
 
@@ -186,7 +180,7 @@ export default function Antrenament() {
     });
     if (nou) {
       if (vibratieActiva) vibreaza('succes');
-      setPauzaRamasa(exercitiu.pauzaSec);
+      setPauzaExpira(Date.now() + exercitiu.pauzaSec * 1000);
       void anuleaza(notificarePauza.current).then(async () => {
         notificarePauza.current = await programeazaFinalPauza(exercitiu.pauzaSec);
       });
@@ -238,7 +232,7 @@ export default function Antrenament() {
 
   function adaugaExercitiu(exercitiuId: string) {
     if (!sesiune) return;
-    const greutate = ultimaGreutate(anterioare.current, exercitiuId) ?? 0;
+    const greutate = ultimaGreutate(sesiuniAnterioare, exercitiuId) ?? 0;
     const nou = exercitiuSesiuneNou(exercitiuId, 3, 10, 75, greutate);
     if (inlocuieste && exercitiu) {
       salveaza({
@@ -255,7 +249,7 @@ export default function Antrenament() {
 
   function scoateExercitiu() {
     if (!sesiune || !exercitiu) return;
-    confirma('Scoți exercițiul?', `„${exercitiu.nume}" iese din antrenamentul curent.`, () => {
+    confirma('Scoți exercițiul?', `„${exercitiu.nume}” iese din antrenamentul curent.`, () => {
       const ramase = sesiune.exercitii.filter((e) => e.id !== exercitiu.id);
       salveaza({ ...sesiune, exercitii: ramase });
       setIndex((i) => Math.max(0, Math.min(i, ramase.length - 1)));
@@ -293,7 +287,10 @@ export default function Antrenament() {
   return (
     <SafeAreaView style={st.ecran} edges={['top', 'bottom']}>
       <View style={st.antet}>
-        <Pressable onPress={() => router.back()} hitSlop={10} style={st.antetButon}>
+        <Pressable
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+          hitSlop={10}
+          style={st.antetButon}>
           <Ionicons name="chevron-down" size={22} color={culori.text} />
         </Pressable>
         <View style={st.antetMijloc}>
@@ -306,7 +303,7 @@ export default function Antrenament() {
           </Text>
         </View>
         <Pressable
-          onPress={() => setInPauza((p) => !p)}
+          onPress={() => salveaza(comutaPauza(sesiune))}
           hitSlop={10}
           style={[st.antetButon, inPauza && st.antetButonActiv]}>
           <Ionicons
@@ -553,7 +550,7 @@ export default function Antrenament() {
             </View>
             <Pressable
               onPress={() => {
-                setPauzaRamasa((p) => (p === null ? null : p + 30));
+                setPauzaExpira((p) => (p === null ? null : p + 30_000));
                 void anuleaza(notificarePauza.current).then(async () => {
                   notificarePauza.current = await programeazaFinalPauza(pauzaRamasa + 30);
                 });
@@ -563,7 +560,7 @@ export default function Antrenament() {
             </Pressable>
             <Pressable
               onPress={() => {
-                setPauzaRamasa(null);
+                setPauzaExpira(null);
                 void anuleaza(notificarePauza.current);
                 notificarePauza.current = null;
               }}

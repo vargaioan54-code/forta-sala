@@ -1,6 +1,12 @@
 import { EXERCITII, dupaId, dupaIduri, normalizeaza } from '@/date/exercitii';
-import { NUME_ECHIPAMENT, NUME_GRUPA, NUME_NIVEL, NUME_OBIECTIV } from '@/date/taxonomie';
-import { Depozit, GrupaId, ProfilUtilizator, Sesiune } from '@/date/tipuri';
+import {
+  NUME_ECHIPAMENT,
+  NUME_GRUPA,
+  NUME_NIVEL,
+  NUME_OBIECTIV,
+  dataScurta,
+} from '@/date/taxonomie';
+import { Depozit, GrupaId, ProfilUtilizator } from '@/date/tipuri';
 
 import { volumSesiune } from './sesiune';
 import {
@@ -76,7 +82,7 @@ const CUVINTE_EXCES = [
 const RASPUNS_DURERE = `Dacă te doare ceva, nu antrena peste durere. Durerea în timpul unei mișcări nu e un semn de progres, ci un semnal că ceva nu e în regulă.
 
 Ce poți face acum:
-• oprește exercițiul care provoacă durerea — nu-l „forța prin ea";
+• oprește exercițiul care provoacă durerea — nu-l „forța prin ea”;
 • lucrează doar în amplitudinea care nu doare, cu greutate mult mai mică, sau sari complet peste grupa afectată;
 • alege un exercițiu alternativ pentru altă grupă musculară și continuă antrenamentul acolo;
 • dacă durerea persistă peste câteva zile, e ascuțită, apare noaptea sau e însoțită de umflătură, amorțeală ori pierdere de forță — mergi la medic sau la un kinetoterapeut.
@@ -106,7 +112,7 @@ const GLOSAR: { termeni: string[]; titlu: string; text: string }[] = [
   {
     termeni: ['serie', 'set', 'seturi', 'serii'],
     titlu: 'Serie (set)',
-    text: 'Un grup de repetări executate fără pauză. „4 × 10" înseamnă 4 serii a câte 10 repetări, cu pauză între ele. Volumul total de muncă pe o grupă musculară se măsoară de obicei în serii pe săptămână: 10–20 de serii săptămânal per grupă e intervalul în care lucrează majoritatea oamenilor.',
+    text: 'Un grup de repetări executate fără pauză. „4 × 10” înseamnă 4 serii a câte 10 repetări, cu pauză între ele. Volumul total de muncă pe o grupă musculară se măsoară de obicei în serii pe săptămână: 10–20 de serii săptămânal per grupă e intervalul în care lucrează majoritatea oamenilor.',
   },
   {
     termeni: ['repetare', 'repetari', 'repetări', 'rep'],
@@ -313,7 +319,7 @@ function analizeazaProgres(d: Depozit) {
 
   if (d.recorduri.length) {
     const ultimul = [...d.recorduri].sort((a, b) => b.data.localeCompare(a.data))[0];
-    linii.push('', `Cel mai recent record: ${ultimul.nume} — ${formatGreutate(ultimul.greutate, u)} × ${ultimul.repetari} (${ultimul.data}).`);
+    linii.push('', `Cel mai recent record: ${ultimul.nume} — ${formatGreutate(ultimul.greutate, u)} × ${ultimul.repetari} (${dataScurta(ultimul.data)}).`);
   }
 
   return { text: linii.join('\n') };
@@ -454,10 +460,10 @@ function sfatPlan(profil: ProfilUtilizator | null) {
       `**Interval de repetări:** ${repetari}.`,
       `**Echipament disponibil:** ${profil.echipamente.map((e) => NUME_ECHIPAMENT[e]).join(', ')} — planul generat folosește doar aceste exerciții.`,
       '',
-      'Poți genera planul automat din tabul Plan → „Regenerează", sau construi unul manual și adăuga exercițiile pe zile. Orice plan generat rămâne editabil: schimbi exercițiile, seriile, repetările și pauzele oricând.',
+      'Poți genera planul automat din tabul Plan → „Regenerează”, sau construi unul manual și adăuga exercițiile pe zile. Orice plan generat rămâne editabil: schimbi exercițiile, seriile, repetările și pauzele oricând.',
       '',
       profil.limitari.trim()
-        ? `Am notat limitările pe care le-ai trecut în profil: „${profil.limitari.trim()}". Evită exercițiile care le solicită și, dacă e o problemă medicală, cere confirmarea unui specialist înainte.`
+        ? `Am notat limitările pe care le-ai trecut în profil: „${profil.limitari.trim()}”. Evită exercițiile care le solicită și, dacă e o problemă medicală, cere confirmarea unui specialist înainte.`
         : 'Dacă ai o limitare fizică, treci-o în profil ca să o pot lua în calcul.',
     ].join('\n'),
   };
@@ -555,12 +561,12 @@ export function raspundeLocal(
     text: [
       'Nu am înțeles exact ce cauți. Pot răspunde la:',
       '',
-      '• **explicația unui exercițiu** — scrie-i numele, de exemplu „explică-mi împins la piept cu bară";',
-      '• **alternative** — „ce pot face în loc de genuflexiuni cu bară";',
-      '• **exerciții pentru o grupă** — „exerciții pentru spate";',
-      '• **progresul tău** — „cum stau cu progresul", „ce grupă am neglijat";',
-      '• **recuperare** — „m-am antrenat ieri, ce fac azi";',
-      '• **plan de antrenament** — „ce program mi se potrivește";',
+      '• **explicația unui exercițiu** — scrie-i numele, de exemplu „explică-mi împins la piept cu bară”;',
+      '• **alternative** — „ce pot face în loc de genuflexiuni cu bară”;',
+      '• **exerciții pentru o grupă** — „exerciții pentru spate”;',
+      '• **progresul tău** — „cum stau cu progresul”, „ce grupă am neglijat”;',
+      '• **recuperare** — „m-am antrenat ieri, ce fac azi”;',
+      '• **plan de antrenament** — „ce program mi se potrivește”;',
       '• **terminologie** — 1RM, volum, intensitate, RPE, deload, DOMS, superset, tempo și altele.',
     ].join('\n'),
   };

@@ -82,6 +82,8 @@ export function sesiuneDinZi(plan: Plan, zi: ZiPlan, sesiuniAnterioare: Sesiune[
     inceputLa: new Date().toISOString(),
     terminatLa: null,
     durataSec: 0,
+    pauzaTotalaSec: 0,
+    pauzaDeLa: null,
     exercitii,
     dificultate: null,
     energie: null,
@@ -101,12 +103,37 @@ export function sesiuneLibera(nume = 'Antrenament liber'): Sesiune {
     inceputLa: new Date().toISOString(),
     terminatLa: null,
     durataSec: 0,
+    pauzaTotalaSec: 0,
+    pauzaDeLa: null,
     exercitii: [],
     dificultate: null,
     energie: null,
     notita: '',
     finalizata: false,
   };
+}
+
+/**
+ * Secundele de antrenament efectiv la momentul `acum`, scăzând pauzele.
+ * Include și pauza aflată în desfășurare, ca să nu curgă cronometrul pe pauză.
+ */
+export function durataActiva(s: Sesiune, acum = Date.now()): number {
+  const scurs = (acum - Date.parse(s.inceputLa)) / 1000;
+  const pauzaCurenta = s.pauzaDeLa ? (acum - Date.parse(s.pauzaDeLa)) / 1000 : 0;
+  return Math.max(0, Math.round(scurs - s.pauzaTotalaSec - pauzaCurenta));
+}
+
+/** Încheie pauza curentă, adunând-o la total. Fără efect dacă nu e pe pauză. */
+export function inchidePauza(s: Sesiune, acum = Date.now()): Sesiune {
+  if (!s.pauzaDeLa) return s;
+  const adaugat = Math.max(0, Math.round((acum - Date.parse(s.pauzaDeLa)) / 1000));
+  return { ...s, pauzaTotalaSec: s.pauzaTotalaSec + adaugat, pauzaDeLa: null };
+}
+
+/** Comută pauza, acumulând secundele la ieșirea din pauză. */
+export function comutaPauza(s: Sesiune, acum = Date.now()): Sesiune {
+  if (s.pauzaDeLa) return inchidePauza(s, acum);
+  return { ...s, pauzaDeLa: new Date(acum).toISOString() };
 }
 
 export function exercitiuSesiuneNou(
@@ -168,11 +195,11 @@ export async function finalizeazaSesiune(
   sesiune: Sesiune,
   evaluare: { dificultate: number | null; energie: number | null; notita: string },
 ): Promise<{ sesiune: Sesiune; recorduri: RecordPersonal[] }> {
-  const terminatLa = new Date().toISOString();
-  const durataSec = Math.max(
-    0,
-    Math.round((Date.parse(terminatLa) - Date.parse(sesiune.inceputLa)) / 1000),
-  );
+  const acum = Date.now();
+  const terminatLa = new Date(acum).toISOString();
+  // Dacă se finalizează direct din pauză, închidem pauza ca să intre în total.
+  const inchisa = inchidePauza(sesiune, acum);
+  const durataSec = durataActiva(inchisa, acum);
 
   // păstrăm doar exercițiile care au cel puțin un set bifat
   const exercitii = sesiune.exercitii
@@ -180,7 +207,7 @@ export async function finalizeazaSesiune(
     .filter((e) => e.seturi.length > 0);
 
   const finala: Sesiune = {
-    ...sesiune,
+    ...inchisa,
     exercitii,
     terminatLa,
     durataSec,

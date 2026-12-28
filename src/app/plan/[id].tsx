@@ -2,9 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Alert,
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -22,18 +20,7 @@ import { durataEstimataMin, grupeDinZi } from '@/logica/plan';
 import { culori, raze, spatii, text as T } from '@/tema';
 import { Buton, Card, Eticheta, Incarcare } from '@/ui';
 import AlegeExercitiu from '@/ui/alege-exercitiu';
-
-const confirma = (titlu: string, mesaj: string, laDa: () => void) => {
-  if (Platform.OS === 'web') {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`${titlu}\n\n${mesaj}`)) laDa();
-    return;
-  }
-  Alert.alert(titlu, mesaj, [
-    { text: 'Renunță', style: 'cancel' },
-    { text: 'Da', style: 'destructive', onPress: laDa },
-  ]);
-};
+import { confirma } from '@/ui/confirma';
 
 export default function EditorPlan() {
   const { id, zi: ziInitiala } = useLocalSearchParams<{ id: string; zi?: string }>();

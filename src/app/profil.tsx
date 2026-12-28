@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Clipboard from 'expo-clipboard';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { exportaJSON, resetTot, scrie, useDepozit } from '@/date/depozit';
 import {
@@ -24,18 +24,7 @@ import {
 } from '@/logica/unitati';
 import { culori, raze, spatii, text as T } from '@/tema';
 import { Buton, Camp, Card, Chip, Incarcare } from '@/ui';
-
-const confirma = (titlu: string, mesaj: string, laDa: () => void) => {
-  if (Platform.OS === 'web') {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(`${titlu}\n\n${mesaj}`)) laDa();
-    return;
-  }
-  Alert.alert(titlu, mesaj, [
-    { text: 'Renunță', style: 'cancel' },
-    { text: 'Da', style: 'destructive', onPress: laDa },
-  ]);
-};
+import { confirma } from '@/ui/confirma';
 
 const NOTIFICARI: { cheie: keyof Preferinte['notificari']; eticheta: string }[] = [
   { cheie: 'reamintireAntrenament', eticheta: 'Reamintire antrenament' },

@@ -4,14 +4,25 @@ import { useCallback, useEffect, useState } from 'react';
 import { Depozit, DEPOZIT_GOL, PREFERINTE_IMPLICITE } from './tipuri';
 
 const CHEIE = 'forta.depozit';
-const VERSIUNE = 1;
+const VERSIUNE = 2;
 
 let memorie: Depozit | null = null;
 let incarcare: Promise<Depozit> | null = null;
 const ascultatori = new Set<(d: Depozit) => void>();
 
 /** Migrații versionate. Fiecare funcție primește starea versiunii anterioare. */
-const migratii: Record<number, (d: Depozit) => Depozit> = {};
+const migratii: Record<number, (d: Depozit) => Depozit> = {
+  // v1 → v2: urmărim explicit timpul petrecut pe pauză. Sesiunile vechi au fost
+  // cronometrate pe ceasul de perete, deci pauza lor e necunoscută — o lăsăm 0,
+  // ceea ce păstrează exact durata afișată până acum.
+  1: (d) => ({
+    ...d,
+    sesiuni: d.sesiuni.map((s) => ({ ...s, pauzaTotalaSec: 0, pauzaDeLa: null })),
+    sesiuneActiva: d.sesiuneActiva
+      ? { ...d.sesiuneActiva, pauzaTotalaSec: 0, pauzaDeLa: null }
+      : null,
+  }),
+};
 
 function migreaza(brut: Depozit): Depozit {
   let d = brut;

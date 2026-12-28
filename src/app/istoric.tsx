@@ -12,6 +12,7 @@ import {
   seturiFinalizate,
   volumSesiune,
 } from '@/logica/sesiune';
+import { plural } from '@/logica/statistici';
 import { formatVolum, useUnitati } from '@/logica/unitati';
 import { culori, raze, spatii, text } from '@/tema';
 import { Gol, Incarcare, Segmentat } from '@/ui';
@@ -132,8 +133,8 @@ function Rand({ sesiune, onPress }: { sesiune: Sesiune; onPress: () => void }) {
           {sesiune.nume}
         </Text>
         <Text style={st.detaliu}>
-          {exercitii} {exercitii === 1 ? 'exercițiu' : 'exerciții'} ·{' '}
-          {seturiFinalizate(sesiune)} seturi · {repetariTotale(sesiune)} rep
+          {plural(exercitii, 'exercițiu', 'exerciții')} ·{' '}
+          {plural(seturiFinalizate(sesiune), 'set', 'seturi')} · {repetariTotale(sesiune)} rep
         </Text>
         <Text style={st.detaliuAccent}>
           {formatVolum(volumSesiune(sesiune), unitati)} · {formatMinute(sesiune.durataSec)}
