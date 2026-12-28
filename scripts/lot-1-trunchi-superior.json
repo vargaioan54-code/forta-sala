@@ -1,0 +1,963 @@
+[
+ {
+  "id": "Barbell_Bench_Press_-_Medium_Grip",
+  "grupa": "piept",
+  "numeEn": "Barbell Bench Press - Medium Grip",
+  "echipament": "bara",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+   "Barbell_Bench_Press_-_Medium_Grip/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Lie back on a flat bench. Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+   "From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.",
+   "After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+   "Repeat the movement for the prescribed amount of repetitions.",
+   "When you are done, place the bar back in the rack."
+  ]
+ },
+ {
+  "id": "Incline_Dumbbell_Press",
+  "grupa": "piept",
+  "numeEn": "Incline Dumbbell Press",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Incline_Dumbbell_Press/0.jpg",
+   "Incline_Dumbbell_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Lie back on an incline bench with a dumbbell in each hand atop your thighs. The palms of your hands will be facing each other.",
+   "Then, using your thighs to help push the dumbbells up, lift the dumbbells one at a time so that you can hold them at shoulder width.",
+   "Once you have the dumbbells raised to shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position.",
+   "Be sure to keep full control of the dumbbells at all times. Then breathe out and push the dumbbells up with your chest.",
+   "Lock your arms at the top, hold for a second, and then start slowly lowering the weight. Tip Ideally, lowering the weights should take about twice as long as raising them.",
+   "Repeat the movement for the prescribed amount of repetitions.",
+   "When you are done, place the dumbbells back on your thighs and then on the floor. This is the safest manner to release the dumbbells."
+  ]
+ },
+ {
+  "id": "Dumbbell_Bench_Press",
+  "grupa": "piept",
+  "numeEn": "Dumbbell Bench Press",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Dumbbell_Bench_Press/0.jpg",
+   "Dumbbell_Bench_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
+   "Then, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.",
+   "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.",
+   "Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+   "Repeat the movement for the prescribed amount of repetitions of your training program."
+  ]
+ },
+ {
+  "id": "Decline_Dumbbell_Bench_Press",
+  "grupa": "piept",
+  "numeEn": "Decline Dumbbell Bench Press",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Decline_Dumbbell_Bench_Press/0.jpg",
+   "Decline_Dumbbell_Bench_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Secure your legs at the end of the decline bench and lie down with a dumbbell on each hand on top of your thighs. The palms of your hand will be facing each other.",
+   "Once you are laying down, move the dumbbells in front of you at shoulder width.",
+   "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position.",
+   "Bring down the weights slowly to your side as you breathe out. Keep full control of the dumbbells at all times. Tip: Throughout the motion, the forearms should always be perpendicular to the floor.",
+   "As you breathe out, push the dumbbells up using your pectoral muscles. Lock your arms in the contracted position, squeeze your chest, hold for a second and then start coming down slowly. Tip: It should take at least twice as long to go down than to come up..",
+   "Repeat the movement for the prescribed amount of repetitions of your training program."
+  ]
+ },
+ {
+  "id": "Cable_Chest_Press",
+  "grupa": "piept",
+  "numeEn": "Cable Chest Press",
+  "echipament": "cablu",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Cable_Chest_Press/0.jpg",
+   "Cable_Chest_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Adjust the weight to an appropriate amount and be seated, grasping the handles. Your upper arms should be about 45 degrees to the body, with your head and chest up. The elbows should be bent to about 90 degrees. This will be your starting position.",
+   "Begin by extending through the elbow, pressing the handles together straight in front of you. Keep your shoulder blades retracted as you execute the movement.",
+   "After pausing at full extension, return to the starting position, keeping tension on the cables.",
+   "You can also execute this movement with your back off the pad, at an incline or decline, or alternate hands."
+  ]
+ },
+ {
+  "id": "Cable_Crossover",
+  "grupa": "piept",
+  "numeEn": "Cable Crossover",
+  "echipament": "cablu",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri"
+  ],
+  "poze": [
+   "Cable_Crossover/0.jpg",
+   "Cable_Crossover/1.jpg"
+  ],
+  "instructiuniEn": [
+   "To get yourself into the starting position, place the pulleys on a high position (above your head), select the resistance to be used and hold the pulleys in each hand.",
+   "Step forward in front of an imaginary straight line between both pulleys while pulling your arms together in front of you. Your torso should have a small forward bend from the waist. This will be your starting position.",
+   "With a slight bend on your elbows in order to prevent stress at the biceps tendon, extend your arms to the side (straight out at both sides) in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms and torso should remain stationary; the movement should only occur at the shoulder joint.",
+   "Return your arms back to the starting position as you breathe out. Make sure to use the same arc of motion used to lower the weights.",
+   "Hold for a second at the starting position and repeat the movement for the prescribed amount of repetitions."
+  ]
+ },
+ {
+  "id": "Dumbbell_Flyes",
+  "grupa": "piept",
+  "numeEn": "Dumbbell Flyes",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [],
+  "poze": [
+   "Dumbbell_Flyes/0.jpg",
+   "Dumbbell_Flyes/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Lie down on a flat bench with a dumbbell on each hand resting on top of your thighs. The palms of your hand will be facing each other.",
+   "Then using your thighs to help raise the dumbbells, lift the dumbbells one at a time so you can hold them in front of you at shoulder width with the palms of your hands facing each other. Raise the dumbbells up like you're pressing them, but stop and hold just before you lock out. This will be your starting position.",
+   "With a slight bend on your elbows in order to prevent stress at the biceps tendon, lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary; the movement should only occur at the shoulder joint.",
+   "Return your arms back to the starting position as you squeeze your chest muscles and breathe out. Tip: Make sure to use the same arc of motion used to lower the weights.",
+   "Hold for a second at the contracted position and repeat the movement for the prescribed amount of repetitions."
+  ]
+ },
+ {
+  "id": "Pushups",
+  "grupa": "piept",
+  "numeEn": "Pushups",
+  "echipament": "corp",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Pushups/0.jpg",
+   "Pushups/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.",
+   "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
+   "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
+   "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+  ]
+ },
+ {
+  "id": "Incline_Push-Up",
+  "grupa": "piept",
+  "numeEn": "Incline Push-Up",
+  "echipament": "corp",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Incline_Push-Up/0.jpg",
+   "Incline_Push-Up/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Stand facing bench or sturdy elevated platform. Place hands on edge of bench or platform, slightly wider than shoulder width.",
+   "Position forefoot back from bench or platform with arms and body straight. Arms should be perpendicular to body. Keeping body straight, lower chest to edge of box or platform by bending arms.",
+   "Push body up until arms are extended. Repeat."
+  ]
+ },
+ {
+  "id": "Dips_-_Chest_Version",
+  "grupa": "piept",
+  "numeEn": "Dips - Chest Version",
+  "echipament": "altele",
+  "nivel": "intermediar",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Dips_-_Chest_Version/0.jpg",
+   "Dips_-_Chest_Version/1.jpg"
+  ],
+  "instructiuniEn": [
+   "For this exercise you will need access to parallel bars. To get yourself into the starting position, hold your body at arms length (arms locked) above the bars.",
+   "While breathing in, lower yourself slowly with your torso leaning forward around 30 degrees or so and your elbows flared out slightly until you feel a slight stretch in the chest.",
+   "Once you feel the stretch, use your chest to bring your body back to the starting position as you breathe out. Tip: Remember to squeeze the chest at the top of the movement for a second.",
+   "Repeat the movement for the prescribed amount of repetitions."
+  ]
+ },
+ {
+  "id": "Machine_Bench_Press",
+  "grupa": "piept",
+  "numeEn": "Machine Bench Press",
+  "echipament": "aparat",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Machine_Bench_Press/0.jpg",
+   "Machine_Bench_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Sit down on the Chest Press Machine and select the weight.",
+   "Step on the lever provided by the machine since it will help you to bring the handles forward so that you can grab the handles and fully extend the arms.",
+   "Grab the handles with a palms-down grip and lift your elbows so that your upper arms are parallel to the floor to the sides of your torso. Tip: Your forearms will be pointing forward since you are grabbing the handles. Once you bring the handles forward and extend the arms you will be at the starting position.",
+   "Now bring the handles back towards you as you breathe in.",
+   "Push the handles away from you as you flex your pecs and you breathe out. Hold the contraction for a second before going back to the starting position.",
+   "Repeat for the recommended amount of reps.",
+   "When finished step on the lever again and slowly get the handles back to their original place."
+  ]
+ },
+ {
+  "id": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+  "grupa": "piept",
+  "numeEn": "Barbell Incline Bench Press - Medium Grip",
+  "echipament": "bara",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg",
+   "Barbell_Incline_Bench_Press_-_Medium_Grip/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Lie back on an incline bench. Using a medium-width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+   "As you breathe in, come down slowly until you feel the bar on you upper chest.",
+   "After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your chest muscles. Lock your arms in the contracted position, squeeze your chest, hold for a second and then start coming down slowly again. Tip: it should take at least twice as long to go down than to come up.",
+   "Repeat the movement for the prescribed amount of repetitions.",
+   "When you are done, place the bar back in the rack."
+  ]
+ },
+ {
+  "id": "Butterfly",
+  "grupa": "piept",
+  "numeEn": "Butterfly",
+  "echipament": "aparat",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [],
+  "poze": [
+   "Butterfly/0.jpg",
+   "Butterfly/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Sit on the machine with your back flat on the pad.",
+   "Take hold of the handles. Tip: Your upper arms should be positioned parallel to the floor; adjust the machine accordingly. This will be your starting position.",
+   "Push the handles together slowly as you squeeze your chest in the middle. Breathe out during this part of the motion and hold the contraction for a second.",
+   "Return back to the starting position slowly as you inhale until your chest muscles are fully stretched.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Decline_Barbell_Bench_Press",
+  "grupa": "piept",
+  "numeEn": "Decline Barbell Bench Press",
+  "echipament": "bara",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "piept"
+  ],
+  "muschiSecundari": [
+   "umeri",
+   "triceps"
+  ],
+  "poze": [
+   "Decline_Barbell_Bench_Press/0.jpg",
+   "Decline_Barbell_Bench_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Secure your legs at the end of the decline bench and slowly lay down on the bench.",
+   "Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. The arms should be perpendicular to the floor. This will be your starting position. Tip: In order to protect your rotator cuff, it is best if you have a spotter help you lift the barbell off the rack.",
+   "As you breathe in, come down slowly until you feel the bar on your lower chest.",
+   "After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up).",
+   "Repeat the movement for the prescribed amount of repetitions.",
+   "When you are done, place the bar back in the rack."
+  ]
+ },
+ {
+  "id": "Pullups",
+  "grupa": "spate",
+  "numeEn": "Pullups",
+  "echipament": "corp",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "spate"
+  ],
+  "poze": [
+   "Pullups/0.jpg",
+   "Pullups/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+   "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+   "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+   "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+   "Repeat this motion for the prescribed amount of repetitions."
+  ]
+ },
+ {
+  "id": "Wide-Grip_Lat_Pulldown",
+  "grupa": "spate",
+  "numeEn": "Wide-Grip Lat Pulldown",
+  "echipament": "cablu",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "spate",
+   "umeri"
+  ],
+  "poze": [
+   "Wide-Grip_Lat_Pulldown/0.jpg",
+   "Wide-Grip_Lat_Pulldown/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+   "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+   "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+   "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.",
+   "After a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+   "Repeat this motion for the prescribed amount of repetitions."
+  ]
+ },
+ {
+  "id": "Bent_Over_Barbell_Row",
+  "grupa": "spate",
+  "numeEn": "Bent Over Barbell Row",
+  "echipament": "bara",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "spate",
+   "umeri"
+  ],
+  "poze": [
+   "Bent_Over_Barbell_Row/0.jpg",
+   "Bent_Over_Barbell_Row/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+   "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
+   "Then inhale and slowly lower the barbell back to the starting position.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "One-Arm_Dumbbell_Row",
+  "grupa": "spate",
+  "numeEn": "One-Arm Dumbbell Row",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "spate",
+   "umeri"
+  ],
+  "poze": [
+   "One-Arm_Dumbbell_Row/0.jpg",
+   "One-Arm_Dumbbell_Row/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Choose a flat bench and place a dumbbell on each side of it.",
+   "Place the right leg on top of the end of the bench, bend your torso forward from the waist until your upper body is parallel to the floor, and place your right hand on the other end of the bench for support.",
+   "Use the left hand to pick up the dumbbell on the floor and hold the weight while keeping your lower back straight. The palm of the hand should be facing your torso. This will be your starting position.",
+   "Pull the resistance straight up to the side of your chest, keeping your upper arm close to your side and keeping the torso stationary. Breathe out as you perform this step. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. Also, make sure that the force is performed with the back muscles and not the arms. Finally, the upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the dumbbell; therefore do not try to pull the dumbbell up using the forearms.",
+   "Lower the resistance straight down to the starting position. Breathe in as you perform this step.",
+   "Repeat the movement for the specified amount of repetitions.",
+   "Switch sides and repeat again with the other arm."
+  ]
+ },
+ {
+  "id": "Seated_Cable_Rows",
+  "grupa": "spate",
+  "numeEn": "Seated Cable Rows",
+  "echipament": "cablu",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "spate",
+   "umeri"
+  ],
+  "poze": [
+   "Seated_Cable_Rows/0.jpg",
+   "Seated_Cable_Rows/1.jpg"
+  ],
+  "instructiuniEn": [
+   "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+   "Lean over as you keep the natural alignment of your back and grab the V-bar handles.",
+   "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.",
+   "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Lying_T-Bar_Row",
+  "grupa": "spate",
+  "numeEn": "Lying T-Bar Row",
+  "echipament": "aparat",
+  "nivel": "intermediar",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "spate"
+  ],
+  "poze": [
+   "Lying_T-Bar_Row/0.jpg",
+   "Lying_T-Bar_Row/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Load up the T-bar Row Machine with the desired weight and adjust the leg height so that your upper chest is at the top of the pad. Tip: In some machines all you can do is stand on the appropriate step that allows you to be at a height that has the upper chest at the top of the pad.",
+   "Lay face down on the pad and grab the handles. You can either use a palms down, palms up, or palms in position depending on what part of your back you want to emphasize.",
+   "Lift the bar off the rack and extend your arms in front of you. This will be your starting position.",
+   "As you exhale slowly pull the weight up and squeeze your back at the top of the movement. Tip: Keep the upper arms as close to the torso as possible throughout the movement in order to better engage the back muscles. Also, do not lift your body off of the pad at any time and refrain from using the biceps to lift the weight.",
+   "After a second contraction at the top of the movement, as you inhale, slowly go back down to the starting position.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Chin-Up",
+  "grupa": "spate",
+  "numeEn": "Chin-Up",
+  "echipament": "corp",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "antebrate",
+   "spate"
+  ],
+  "poze": [
+   "Chin-Up/0.jpg",
+   "Chin-Up/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Grab the pull-up bar with the palms facing your torso and a grip closer than the shoulder width.",
+   "As you have both arms extended in front of you holding the bar at the chosen grip width, keep your torso as straight as possible while creating a curvature on your lower back and sticking your chest out. This is your starting position. Tip: Keeping the torso as straight as possible maximizes biceps stimulation while minimizing back involvement.",
+   "As you breathe out, pull your torso up until your head is around the level of the pull-up bar. Concentrate on using the biceps muscles in order to perform the movement. Keep the elbows close to your body. Tip: The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+   "After a second of squeezing the biceps in the contracted position, slowly lower your torso back to the starting position; when your arms are fully extended. Breathe in as you perform this portion of the movement.",
+   "Repeat this motion for the prescribed amount of repetitions."
+  ]
+ },
+ {
+  "id": "Close-Grip_Front_Lat_Pulldown",
+  "grupa": "spate",
+  "numeEn": "Close-Grip Front Lat Pulldown",
+  "echipament": "cablu",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "spate",
+   "umeri"
+  ],
+  "poze": [
+   "Close-Grip_Front_Lat_Pulldown/0.jpg",
+   "Close-Grip_Front_Lat_Pulldown/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+   "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+   "As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+   "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary (only the arms should move). The forearms should do no other work except for holding the bar; therefore do not try to pull the bar down using the forearms.",
+   "After a second in the contracted position, while squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+   "6. Repeat this motion for the prescribed amount of repetitions."
+  ]
+ },
+ {
+  "id": "Straight-Arm_Pulldown",
+  "grupa": "spate",
+  "numeEn": "Straight-Arm Pulldown",
+  "echipament": "cablu",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [],
+  "poze": [
+   "Straight-Arm_Pulldown/0.jpg",
+   "Straight-Arm_Pulldown/1.jpg"
+  ],
+  "instructiuniEn": [
+   "You will start by grabbing the wide bar from the top pulley of a pulldown machine and using a wider than shoulder-width pronated (palms down) grip. Step backwards two feet or so.",
+   "Bend your torso forward at the waist by around 30-degrees with your arms fully extended in front of you and a slight bend at the elbows. If your arms are not fully extended then you need to step a bit more backwards until they are. Once your arms are fully extended and your torso is slightly bent at the waist, tighten the lats and then you are ready to begin.",
+   "While keeping the arms straight, pull the bar down by contracting the lats until your hands are next to the side of the thighs. Breathe out as you perform this step.",
+   "While keeping the arms straight, go back to the starting position while breathing in.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Inverted_Row",
+  "grupa": "spate",
+  "numeEn": "Inverted Row",
+  "echipament": "altele",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "spate"
+  ],
+  "poze": [
+   "Inverted_Row/0.jpg",
+   "Inverted_Row/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Position a bar in a rack to about waist height. You can also use a smith machine.",
+   "Take a wider than shoulder width grip on the bar and position yourself hanging underneath the bar. Your body should be straight with your heels on the ground with your arms fully extended. This will be your starting position.",
+   "Begin by flexing the elbow, pulling your chest towards the bar. Retract your shoulder blades as you perform the movement.",
+   "Pause at the top of the motion, and return yourself to the start position.",
+   "Repeat for the desired number of repetitions."
+  ]
+ },
+ {
+  "id": "Reverse_Grip_Bent-Over_Rows",
+  "grupa": "spate",
+  "numeEn": "Reverse Grip Bent-Over Rows",
+  "echipament": "bara",
+  "nivel": "intermediar",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "spate",
+   "umeri"
+  ],
+  "poze": [
+   "Reverse_Grip_Bent-Over_Rows/0.jpg",
+   "Reverse_Grip_Bent-Over_Rows/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Stand erect while holding a barbell with a supinated grip (palms facing up).",
+   "Bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+   "While keeping the torso stationary, lift the barbell as you breathe out, keeping the elbows close to the body and not doing any force with the forearm other than holding the weights. On the top contracted position, squeeze the back muscles and hold for a second.",
+   "Slowly lower the weight again to the starting position as you inhale.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Rope_Straight-Arm_Pulldown",
+  "grupa": "spate",
+  "numeEn": "Rope Straight-Arm Pulldown",
+  "echipament": "cablu",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "spate"
+  ],
+  "muschiSecundari": [],
+  "poze": [
+   "Rope_Straight-Arm_Pulldown/0.jpg",
+   "Rope_Straight-Arm_Pulldown/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Attach a rope to a high pulley and make your weight selection. Stand a couple feet back from the pulley with your feet staggered and take the rope with both hands. Lean forward from the hip, keeping your back straight, with your arms extended up in front of you. This will be your starting position.",
+   "Keeping your arms straight, extend the shoulder to pull the rope down to your thighs.",
+   "Pause at the bottom of the motion, squeezing your lats.",
+   "Return to the starting position without allowing the weight to fully rest on the stack."
+  ]
+ },
+ {
+  "id": "Standing_Military_Press",
+  "grupa": "umeri",
+  "numeEn": "Standing Military Press",
+  "echipament": "bara",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [
+   "triceps"
+  ],
+  "poze": [
+   "Standing_Military_Press/0.jpg",
+   "Standing_Military_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Start by placing a barbell that is about chest high on a squat rack. Once you have selected the weights, grab the barbell using a pronated (palms facing forward) grip. Make sure to grip the bar wider than shoulder width apart from each other.",
+   "Slightly bend the knees and place the barbell on your collar bone. Lift the barbell up keeping it lying on your chest. Take a step back and position your feet shoulder width apart from each other.",
+   "Once you pick up the barbell with the correct grip length, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
+   "Lower the bar down to the collarbone slowly as you inhale.",
+   "Lift the bar back up to the starting position as you exhale.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Dumbbell_Shoulder_Press",
+  "grupa": "umeri",
+  "numeEn": "Dumbbell Shoulder Press",
+  "echipament": "gantere",
+  "nivel": "intermediar",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [
+   "triceps"
+  ],
+  "poze": [
+   "Dumbbell_Shoulder_Press/0.jpg",
+   "Dumbbell_Shoulder_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.",
+   "Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.",
+   "Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.",
+   "Now, exhale and push the dumbbells upward until they touch at the top.",
+   "Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Side_Lateral_Raise",
+  "grupa": "umeri",
+  "numeEn": "Side Lateral Raise",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [],
+  "poze": [
+   "Side_Lateral_Raise/0.jpg",
+   "Side_Lateral_Raise/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.",
+   "While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.",
+   "Lower the dumbbells back down slowly to the starting position as you inhale.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Front_Dumbbell_Raise",
+  "grupa": "umeri",
+  "numeEn": "Front Dumbbell Raise",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [],
+  "poze": [
+   "Front_Dumbbell_Raise/0.jpg",
+   "Front_Dumbbell_Raise/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Pick a couple of dumbbells and stand with a straight torso and the dumbbells on front of your thighs at arms length with the palms of the hand facing your thighs. This will be your starting position.",
+   "While maintaining the torso stationary (no swinging), lift the left dumbbell to the front with a slight bend on the elbow and the palms of the hands always facing down. Continue to go up until you arm is slightly above parallel to the floor. Exhale as you execute this portion of the movement and pause for a second at the top. Inhale after the second pause.",
+   "Now lower the dumbbell back down slowly to the starting position as you simultaneously lift the right dumbbell.",
+   "Continue alternating in this fashion until all of the recommended amount of repetitions have been performed for each arm."
+  ]
+ },
+ {
+  "id": "Reverse_Flyes",
+  "grupa": "umeri",
+  "numeEn": "Reverse Flyes",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [],
+  "poze": [
+   "Reverse_Flyes/0.jpg",
+   "Reverse_Flyes/1.jpg"
+  ],
+  "instructiuniEn": [
+   "To begin, lie down on an incline bench with the chest and stomach pressing against the incline. Have the dumbbells in each hand with the palms facing each other (neutral grip).",
+   "Extend the arms in front of you so that they are perpendicular to the angle of the bench. The legs should be stationary while applying pressure with the ball of your toes. This is the starting position.",
+   "Maintaining the slight bend of the elbows, move the weights out and away from each other (to the side) in an arc motion while exhaling. Tip: Try to squeeze your shoulder blades together to get the best results from this exercise.",
+   "The arms should be elevated until they are parallel to the floor.",
+   "Feel the contraction and slowly lower the weights back down to the starting position while inhaling.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Arnold_Dumbbell_Press",
+  "grupa": "umeri",
+  "numeEn": "Arnold Dumbbell Press",
+  "echipament": "gantere",
+  "nivel": "intermediar",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [
+   "triceps"
+  ],
+  "poze": [
+   "Arnold_Dumbbell_Press/0.jpg",
+   "Arnold_Dumbbell_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Sit on an exercise bench with back support and hold two dumbbells in front of you at about upper chest level with your palms facing your body and your elbows bent. Tip: Your arms should be next to your torso. The starting position should look like the contracted portion of a dumbbell curl.",
+   "Now to perform the movement, raise the dumbbells as you rotate the palms of your hands until they are facing forward.",
+   "Continue lifting the dumbbells until your arms are extended above you in straight arm position. Breathe out as you perform this portion of the movement.",
+   "After a second pause at the top, begin to lower the dumbbells to the original position by rotating the palms of your hands towards you. Tip: The left arm will be rotated in a counter clockwise manner while the right one will be rotated clockwise. Breathe in as you perform this portion of the movement.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Upright_Barbell_Row",
+  "grupa": "umeri",
+  "numeEn": "Upright Barbell Row",
+  "echipament": "bara",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [
+   "trapez"
+  ],
+  "poze": [
+   "Upright_Barbell_Row/0.jpg",
+   "Upright_Barbell_Row/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Grasp a barbell with an overhand grip that is slightly less than shoulder width. The bar should be resting on the top of your thighs with your arms extended and a slight bend in your elbows. Your back should also be straight. This will be your starting position.",
+   "Now exhale and use the sides of your shoulders to lift the bar, raising your elbows up and to the side. Keep the bar close to your body as you raise it. Continue to lift the bar until it nearly touches your chin. Tip: Your elbows should drive the motion, and should always be higher than your forearms. Remember to keep your torso stationary and pause for a second at the top of the movement.",
+   "Lower the bar back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Standing_Dumbbell_Upright_Row",
+  "grupa": "umeri",
+  "numeEn": "Standing Dumbbell Upright Row",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "trapez"
+  ],
+  "muschiSecundari": [
+   "biceps",
+   "umeri"
+  ],
+  "poze": [
+   "Standing_Dumbbell_Upright_Row/0.jpg",
+   "Standing_Dumbbell_Upright_Row/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Grasp a dumbbell in each hand with a pronated (palms forward) grip that is slightly less than shoulder width. The dumbbells should be resting on top of your thighs. Your arms should be extended with a slight bend at the elbows and your back should be straight. This will be your starting position.",
+   "Use your side shoulders to lift the dumbbells as you exhale. The dumbbells should be close to the body as you move it up and the elbows should drive the motion. Continue to lift them until they nearly touch your chin. Tip: Your elbows should drive the motion. As you lift the dumbbells, your elbows should always be higher than your forearms. Also, keep your torso stationary and pause for a second at the top of the movement.",
+   "Lower the dumbbells back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Face_Pull",
+  "grupa": "umeri",
+  "numeEn": "Face Pull",
+  "echipament": "cablu",
+  "nivel": "intermediar",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [
+   "spate"
+  ],
+  "poze": [
+   "Face_Pull/0.jpg",
+   "Face_Pull/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
+  ]
+ },
+ {
+  "id": "Machine_Shoulder_Military_Press",
+  "grupa": "umeri",
+  "numeEn": "Machine Shoulder (Military) Press",
+  "echipament": "aparat",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [
+   "triceps"
+  ],
+  "poze": [
+   "Machine_Shoulder_Military_Press/0.jpg",
+   "Machine_Shoulder_Military_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Sit down on the Shoulder Press Machine and select the weight.",
+   "Grab the handles to your sides as you keep the elbows bent and in line with your torso. This will be your starting position.",
+   "Now lift the handles as you exhale and you extend the arms fully. At the top of the position make sure that you hold the contraction for a second.",
+   "Lower the handles slowly back to the starting position as you inhale.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Seated_Dumbbell_Press",
+  "grupa": "umeri",
+  "numeEn": "Seated Dumbbell Press",
+  "echipament": "gantere",
+  "nivel": "incepator",
+  "mecanica": "compus",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [
+   "triceps"
+  ],
+  "poze": [
+   "Seated_Dumbbell_Press/0.jpg",
+   "Seated_Dumbbell_Press/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Grab a couple of dumbbells and sit on a military press bench or a utility bench that has a back support on it as you place the dumbbells upright on top of your thighs.",
+   "Clean the dumbbells up one at a time by using your thighs to bring the dumbbells up to shoulder height at each side.",
+   "Rotate the wrists so that the palms of your hands are facing forward. This is your starting position.",
+   "As you exhale, push the dumbbells up until they touch at the top.",
+   "After a second pause, slowly come down back to the starting position as you inhale.",
+   "Repeat for the recommended amount of repetitions."
+  ]
+ },
+ {
+  "id": "Cable_Rear_Delt_Fly",
+  "grupa": "umeri",
+  "numeEn": "Cable Rear Delt Fly",
+  "echipament": "cablu",
+  "nivel": "incepator",
+  "mecanica": "izolare",
+  "muschiPrimari": [
+   "umeri"
+  ],
+  "muschiSecundari": [],
+  "poze": [
+   "Cable_Rear_Delt_Fly/0.jpg",
+   "Cable_Rear_Delt_Fly/1.jpg"
+  ],
+  "instructiuniEn": [
+   "Adjust the pulleys to the appropriate height and adjust the weight. The pulleys should be above your head.",
+   "Grab the left pulley with your right hand and the right pulley with your left hand, crossing them in front of you. This will be your starting position.",
+   "Initiate the movement by moving your arms back and outward, keeping your arms straight as you execute the movement.",
+   "Pause at the end of the motion before returning the handles to the start position."
+  ]
+ }
+]

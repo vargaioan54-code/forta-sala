@@ -1,202 +1,496 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import {
-  FlatList,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useMemo } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { C, R } from '@/constants/culori';
-import { EXERCITII, Exercitiu, normalizeaza, urlPoza } from '@/data/exercitii';
-import { ECHIPAMENT, GRUPE, MUSCHI, NIVEL, ro } from '@/data/taxonomy';
+import { aziISO, dataISO, useDepozit } from '@/date/depozit';
+import { dupaId, urlPoza } from '@/date/exercitii';
+import { NUME_GRUPA, ZILE_SCURT, dataScurta, ziISO } from '@/date/taxonomie';
+import { Plan, Sesiune, ZiPlan } from '@/date/tipuri';
+import { durataEstimataMin, grupeDinZi, numeZi } from '@/logica/plan';
+import { formatMinute, seturiFinalizate, volumSesiune } from '@/logica/sesiune';
+import { formatVolum, useUnitati } from '@/logica/unitati';
+import { culori, raze, spatii, text as T, umbra } from '@/tema';
+import { BaraProgres, Buton, Card, Eticheta, Gol, Incarcare } from '@/ui';
 
-const INDEX_CAUTARE = new Map(
-  EXERCITII.map((e) => [
-    e.id,
-    normalizeaza(
-      [
-        e.nume,
-        ...e.muschiPrimari.map((m) => MUSCHI[m] ?? m),
-        ECHIPAMENT[e.echipament] ?? e.echipament,
-      ].join(' '),
-    ),
-  ]),
-);
+type Zi = { iso: string; zi: number; numarZi: number; antrenament: boolean; facut: boolean };
 
-function Rand({ exercitiu, onPress }: { exercitiu: Exercitiu; onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      style={({ pressed }) => [stil.rand, pressed && stil.randApasat]}>
-      <Image
-        source={urlPoza(exercitiu.poze[0])}
-        style={stil.poza}
-        contentFit="cover"
-        transition={120}
-        recyclingKey={exercitiu.id}
-        cachePolicy="disk"
-      />
-      <View style={stil.randText}>
-        <Text style={stil.nume} numberOfLines={2}>
-          {exercitiu.nume}
-        </Text>
-        <Text style={stil.meta} numberOfLines={1}>
-          {exercitiu.muschiPrimari.map((m) => ro(MUSCHI, m)).join(', ')}
-        </Text>
-        <View style={stil.etichete}>
-          <Text style={stil.eticheta}>{ro(ECHIPAMENT, exercitiu.echipament)}</Text>
-          <Text style={stil.eticheta}>{ro(NIVEL, exercitiu.nivel)}</Text>
-        </View>
-      </View>
-    </Pressable>
-  );
-}
-
-export default function Catalog() {
+export default function Acasa() {
   const router = useRouter();
-  const [cautare, setCautare] = useState('');
-  const [grupa, setGrupa] = useState<string | null>(null);
+  const { date, gata, reincarca } = useDepozit((d) => ({
+    profil: d.profil,
+    planuri: d.planuri,
+    sesiuni: d.sesiuni,
+    sesiuneActiva: d.sesiuneActiva,
+    recorduri: d.recorduri,
+  }));
 
-  const rezultate = useMemo(() => {
-    const termen = normalizeaza(cautare.trim());
-    const muschiGrupa = grupa ? GRUPE.find((g) => g.id === grupa)?.muschi : null;
+  const unitati = useUnitati();
 
-    return EXERCITII.filter((e) => {
-      if (muschiGrupa && !e.muschiPrimari.some((m) => muschiGrupa.includes(m))) {
-        return false;
-      }
-      if (termen && !INDEX_CAUTARE.get(e.id)?.includes(termen)) return false;
-      return true;
+  useFocusEffect(useCallback(() => reincarca(), [reincarca]));
+
+  const planActiv = useMemo<Plan | null>(
+    () => date?.planuri.find((p) => p.activ) ?? date?.planuri[0] ?? null,
+    [date],
+  );
+
+  const saptamana = useMemo<Zi[]>(() => {
+    if (!date) return [];
+    const azi = new Date();
+    const luni = new Date(azi);
+    luni.setDate(azi.getDate() - (ziISO(azi) - 1));
+    const facute = new Set(date.sesiuni.filter((s) => s.finalizata).map((s) => s.data));
+
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(luni);
+      d.setDate(luni.getDate() + i);
+      const iso = dataISO(d);
+      const ziPlan = planActiv?.zile.find((z) => z.ziSaptamanii === i + 1);
+      return {
+        iso,
+        zi: i + 1,
+        numarZi: d.getDate(),
+        antrenament: !!ziPlan && !ziPlan.odihna,
+        facut: facute.has(iso),
+      };
     });
-  }, [cautare, grupa]);
+  }, [date, planActiv]);
+
+  if (!gata || !date) return <Incarcare />;
+
+  const profil = date.profil;
+  const azi = aziISO();
+  const ziAzi = ziISO(new Date());
+  const ziPlanAzi: ZiPlan | undefined = planActiv?.zile.find((z) => z.ziSaptamanii === ziAzi);
+  const faraOdihna = ziPlanAzi && !ziPlanAzi.odihna ? ziPlanAzi : null;
+
+  const sesiuniFinalizate = date.sesiuni.filter((s) => s.finalizata);
+  const ultima: Sesiune | undefined = [...sesiuniFinalizate].sort((a, b) =>
+    b.data.localeCompare(a.data),
+  )[0];
+  const facutAzi = sesiuniFinalizate.some((s) => s.data === azi);
+
+  const urmatoarea = planActiv
+    ? (() => {
+        for (let i = facutAzi ? 1 : 0; i < 8; i++) {
+          const zi = ((ziAzi - 1 + i) % 7) + 1;
+          const z = planActiv.zile.find((x) => x.ziSaptamanii === zi);
+          if (z && !z.odihna && !(i === 0 && facutAzi)) return { zi: z, peste: i };
+        }
+        return null;
+      })()
+    : null;
+
+  const planificateSapt = saptamana.filter((z) => z.antrenament).length;
+  const facuteSapt = saptamana.filter((z) => z.facut).length;
+  const volumSapt = sesiuniFinalizate
+    .filter((s) => saptamana.some((z) => z.iso === s.data))
+    .reduce((t, s) => t + volumSesiune(s), 0);
+  const seturiSapt = sesiuniFinalizate
+    .filter((s) => saptamana.some((z) => z.iso === s.data))
+    .reduce((t, s) => t + seturiFinalizate(s), 0);
+
+  const primaPoza = faraOdihna?.exercitii
+    .map((e) => dupaId(e.exercitiuId)?.poze[0])
+    .find(Boolean);
+
+  const salut = (() => {
+    const h = new Date().getHours();
+    if (h < 11) return 'Bună dimineața';
+    if (h < 18) return 'Bună ziua';
+    return 'Bună seara';
+  })();
 
   return (
-    <View style={stil.ecran}>
-      <View style={stil.cautareCutie}>
-        <TextInput
-          value={cautare}
-          onChangeText={setCautare}
-          placeholder="Caută exercițiu, mușchi, echipament"
-          placeholderTextColor={C.textSecundar}
-          style={stil.cautare}
-          autoCorrect={false}
-        />
-      </View>
-
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={stil.chipuriBanda}
-        contentContainerStyle={stil.chipuri}>
-        <Pressable
-          onPress={() => setGrupa(null)}
-          style={[stil.chip, grupa === null && stil.chipActiv]}>
-          <Text style={[stil.chipText, grupa === null && stil.chipTextActiv]}>Toate</Text>
-        </Pressable>
-        {GRUPE.map((g) => (
-          <Pressable
-            key={g.id}
-            onPress={() => setGrupa(grupa === g.id ? null : g.id)}
-            style={[stil.chip, grupa === g.id && stil.chipActiv]}>
-            <Text style={[stil.chipText, grupa === g.id && stil.chipTextActiv]}>
-              {g.nume}
+    <SafeAreaView style={st.ecran} edges={['top']}>
+      <ScrollView contentContainerStyle={st.continut} showsVerticalScrollIndicator={false}>
+        <View style={st.antet}>
+          <View style={st.marca}>
+            <View style={st.logo}>
+              <Ionicons name="flash" size={18} color={culori.peAccent} />
+            </View>
+            <Text style={st.numeApp}>FORȚĂ</Text>
+          </View>
+          <Pressable onPress={() => router.push('/profil')} style={st.avatar} hitSlop={8}>
+            <Text style={st.avatarText}>
+              {(profil?.nume ?? '?').trim().charAt(0).toUpperCase()}
             </Text>
           </Pressable>
-        ))}
-      </ScrollView>
+        </View>
 
-      <Text style={stil.numar}>{rezultate.length} exerciții</Text>
+        <View style={st.salutBloc}>
+          <Text style={st.salut}>{salut},</Text>
+          <Text style={st.nume}>{profil?.nume ?? 'sportiv'}</Text>
+        </View>
 
-      <FlatList
-        data={rezultate}
-        keyExtractor={(e) => e.id}
-        renderItem={({ item }) => (
-          <Rand
-            exercitiu={item}
-            onPress={() => router.push(`/exercitiu/${item.id}`)}
+        {date.sesiuneActiva ? (
+          <Card style={st.reluare} onPress={() => router.push('/antrenament')}>
+            <View style={st.reluareRand}>
+              <Ionicons name="play-circle" size={26} color={culori.accent} />
+              <View style={st.flex}>
+                <Text style={st.reluareTitlu}>Antrenament în desfășurare</Text>
+                <Text style={st.reluareSub}>{date.sesiuneActiva.nume} · apasă pentru a relua</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={culori.textSecundar} />
+            </View>
+          </Card>
+        ) : null}
+
+        <Card style={st.calendar}>
+          <View style={st.zile}>
+            {saptamana.map((z, i) => {
+              const esteAzi = z.iso === azi;
+              return (
+                <View key={z.iso} style={st.ziCol}>
+                  <Text style={[st.ziLitera, esteAzi && st.ziLiteraAzi]}>{ZILE_SCURT[i]}</Text>
+                  <View
+                    style={[
+                      st.ziCerc,
+                      z.antrenament && st.ziCercPlan,
+                      z.facut && st.ziCercFacut,
+                      esteAzi && st.ziCercAzi,
+                    ]}>
+                    {z.facut ? (
+                      <Ionicons name="checkmark" size={15} color={culori.peAccent} />
+                    ) : (
+                      <Text
+                        style={[
+                          st.ziNumar,
+                          z.antrenament && st.ziNumarPlan,
+                          esteAzi && st.ziNumarAzi,
+                        ]}>
+                        {z.numarZi}
+                      </Text>
+                    )}
+                  </View>
+                  <View style={[st.punct, z.antrenament && st.punctPlin]} />
+                </View>
+              );
+            })}
+          </View>
+        </Card>
+
+        {!planActiv ? (
+          <Gol
+            icona="calendar-outline"
+            titlu="Niciun plan activ"
+            mesaj="Creează sau generează un plan ca să îți apară antrenamentul zilei aici."
+            actiune={{ titlu: 'Mergi la Plan', onPress: () => router.push('/plan') }}
           />
+        ) : faraOdihna ? (
+          <View style={st.sectiune}>
+            <Text style={st.sectiuneTitlu}>Antrenamentul de azi</Text>
+            <Card style={st.cardAzi}>
+              {primaPoza ? (
+                <Image
+                  source={{ uri: urlPoza(primaPoza) }}
+                  style={st.poza}
+                  contentFit="cover"
+                  transition={200}
+                  cachePolicy="disk"
+                />
+              ) : (
+                <View style={[st.poza, st.pozaGoala]}>
+                  <Ionicons name="barbell" size={36} color={culori.textTertiar} />
+                </View>
+              )}
+              <View style={st.cardAziBody}>
+                <Text style={st.cardAziTitlu}>{numeZi(faraOdihna)}</Text>
+                <View style={st.etichete}>
+                  {grupeDinZi(faraOdihna)
+                    .slice(0, 4)
+                    .map((g) => (
+                      <Eticheta key={g} titlu={NUME_GRUPA[g]} />
+                    ))}
+                </View>
+                <View style={st.meta}>
+                  <View style={st.metaItem}>
+                    <Ionicons name="list" size={15} color={culori.textSecundar} />
+                    <Text style={st.metaText}>{faraOdihna.exercitii.length} exerciții</Text>
+                  </View>
+                  <View style={st.metaItem}>
+                    <Ionicons name="time-outline" size={15} color={culori.textSecundar} />
+                    <Text style={st.metaText}>~{durataEstimataMin(faraOdihna)} min</Text>
+                  </View>
+                  {facutAzi ? (
+                    <View style={st.metaItem}>
+                      <Ionicons name="checkmark-circle" size={15} color={culori.accent} />
+                      <Text style={[st.metaText, { color: culori.accent }]}>finalizat</Text>
+                    </View>
+                  ) : null}
+                </View>
+                <Buton
+                  titlu={facutAzi ? 'Mai fă un antrenament' : 'Începe antrenamentul'}
+                  icona="play"
+                  varianta={facutAzi ? 'secundar' : 'primar'}
+                  onPress={() =>
+                    router.push({
+                      pathname: '/antrenament',
+                      params: { planId: planActiv.id, ziId: faraOdihna.id },
+                    })
+                  }
+                  style={st.butonAzi}
+                />
+              </View>
+            </Card>
+          </View>
+        ) : (
+          <Card style={st.odihna}>
+            <View style={st.odihnaCerc}>
+              <Ionicons name="moon" size={22} color={culori.accent} />
+            </View>
+            <Text style={st.odihnaTitlu}>Azi e zi de odihnă</Text>
+            <Text style={st.odihnaText}>
+              Recuperarea face parte din antrenament. Dacă vrei totuși să te miști, poți
+              porni o sesiune liberă.
+            </Text>
+            <Buton
+              titlu="Antrenament liber"
+              icona="add"
+              varianta="fantoma"
+              onPress={() => router.push({ pathname: '/antrenament', params: { liber: '1' } })}
+              style={st.odihnaButon}
+            />
+          </Card>
         )}
-        contentContainerStyle={stil.lista}
-        initialNumToRender={10}
-        windowSize={7}
-        removeClippedSubviews
-        keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={
-          <Text style={stil.gol}>Niciun exercițiu nu se potrivește.</Text>
-        }
-      />
-    </View>
+
+        <View style={st.sectiune}>
+          <Text style={st.sectiuneTitlu}>Progresul săptămânii</Text>
+          <Card>
+            <View style={st.progresRand}>
+              <Text style={st.progresText}>
+                {facuteSapt} din {planificateSapt || '—'} antrenamente
+              </Text>
+              <Text style={st.progresProcent}>
+                {planificateSapt ? Math.round((facuteSapt / planificateSapt) * 100) : 0}%
+              </Text>
+            </View>
+            <BaraProgres valoare={planificateSapt ? facuteSapt / planificateSapt : 0} />
+            <View style={st.cifre}>
+              <View style={st.cifra}>
+                <Text style={st.cifraValoare}>{formatVolum(volumSapt, unitati)}</Text>
+                <Text style={st.cifraEticheta}>volum</Text>
+              </View>
+              <View style={st.separator} />
+              <View style={st.cifra}>
+                <Text style={st.cifraValoare}>{seturiSapt}</Text>
+                <Text style={st.cifraEticheta}>seturi</Text>
+              </View>
+              <View style={st.separator} />
+              <View style={st.cifra}>
+                <Text style={st.cifraValoare}>{date.recorduri.length}</Text>
+                <Text style={st.cifraEticheta}>recorduri</Text>
+              </View>
+            </View>
+          </Card>
+        </View>
+
+        <View style={st.sectiune}>
+          <Text style={st.sectiuneTitlu}>Activitate</Text>
+          <View style={st.douaCarduri}>
+            <Card
+              style={st.flex}
+              onPress={ultima ? () => router.push({ pathname: '/rezumat/[id]', params: { id: ultima.id } }) : undefined}>
+              <Text style={st.miniEticheta}>Ultimul antrenament</Text>
+              {ultima ? (
+                <>
+                  <Text style={st.miniTitlu} numberOfLines={1}>
+                    {ultima.nume}
+                  </Text>
+                  <Text style={st.miniSub}>
+                    {dataScurta(ultima.data)} · {formatMinute(ultima.durataSec)}
+                  </Text>
+                </>
+              ) : (
+                <Text style={st.miniSub}>Încă niciunul</Text>
+              )}
+            </Card>
+            <Card style={st.flex}>
+              <Text style={st.miniEticheta}>Următorul</Text>
+              {urmatoarea ? (
+                <>
+                  <Text style={st.miniTitlu} numberOfLines={1}>
+                    {numeZi(urmatoarea.zi)}
+                  </Text>
+                  <Text style={st.miniSub}>
+                    {urmatoarea.peste === 0
+                      ? 'azi'
+                      : urmatoarea.peste === 1
+                        ? 'mâine'
+                        : `peste ${urmatoarea.peste} zile`}
+                  </Text>
+                </>
+              ) : (
+                <Text style={st.miniSub}>Fără plan</Text>
+              )}
+            </Card>
+          </View>
+        </View>
+
+        <View style={st.sectiune}>
+          <Text style={st.sectiuneTitlu}>Acces rapid</Text>
+          <View style={st.rapide}>
+            {(
+              [
+                { t: 'Antrenament liber', i: 'play-circle-outline', r: '/antrenament?liber=1' },
+                { t: 'Hartă musculară', i: 'body-outline', r: '/harta' },
+                { t: 'Recorduri', i: 'trophy-outline', r: '/recorduri' },
+                { t: 'Istoric', i: 'time-outline', r: '/istoric' },
+                { t: 'Măsurători', i: 'resize-outline', r: '/masuratori' },
+                { t: 'Antrenor AI', i: 'sparkles-outline', r: '/antrenor' },
+              ] as const
+            ).map((a) => (
+              <Pressable
+                key={a.t}
+                onPress={() => router.push(a.r as never)}
+                style={({ pressed }) => [st.rapid, pressed && { opacity: 0.7 }]}>
+                <View style={st.rapidCerc}>
+                  <Ionicons name={a.i} size={20} color={culori.accent} />
+                </View>
+                <Text style={st.rapidText} numberOfLines={2}>
+                  {a.t}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
-const stil = StyleSheet.create({
-  ecran: { flex: 1, backgroundColor: C.fundal },
-  cautareCutie: { paddingHorizontal: 16, paddingTop: 12 },
-  cautare: {
-    backgroundColor: C.card,
-    borderWidth: 1,
-    borderColor: C.margine,
-    borderRadius: R.mediu,
-    color: C.text,
-    fontSize: 15,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-  },
-  chipuriBanda: { flexGrow: 0, flexShrink: 0 },
-  chipuri: { gap: 8, paddingHorizontal: 16, paddingVertical: 12 },
-  chip: {
-    backgroundColor: C.card,
-    borderColor: C.margine,
-    borderRadius: 999,
-    borderWidth: 1,
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-  },
-  chipActiv: { backgroundColor: C.accent, borderColor: C.accent },
-  chipText: { color: C.textSecundar, fontSize: 13, fontWeight: '600' },
-  chipTextActiv: { color: '#fff' },
-  numar: {
-    color: C.textSecundar,
-    fontSize: 12,
-    paddingBottom: 6,
-    paddingHorizontal: 16,
-  },
-  lista: { paddingBottom: 24, paddingHorizontal: 16 },
-  rand: {
+const st = StyleSheet.create({
+  ecran: { backgroundColor: culori.fundal, flex: 1 },
+  continut: { gap: spatii.xl, padding: spatii.l, paddingBottom: spatii.xxl },
+  flex: { flex: 1 },
+
+  antet: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  marca: { alignItems: 'center', flexDirection: 'row', gap: spatii.s },
+  logo: {
     alignItems: 'center',
-    backgroundColor: C.card,
-    borderColor: C.margine,
-    borderRadius: R.mediu,
-    borderWidth: 1,
+    backgroundColor: culori.accent,
+    borderRadius: raze.mic,
+    height: 30,
+    justifyContent: 'center',
+    width: 30,
+  },
+  numeApp: { color: culori.text, fontSize: 17, fontWeight: '900', letterSpacing: 1.5 },
+  avatar: {
+    alignItems: 'center',
+    backgroundColor: culori.cardRidicat,
+    borderRadius: raze.pastila,
+    height: 38,
+    justifyContent: 'center',
+    width: 38,
+  },
+  avatarText: { color: culori.accent, fontSize: 16, fontWeight: '800' },
+
+  salutBloc: { gap: 2, marginTop: -spatii.s },
+  salut: { color: culori.textSecundar, fontSize: 15 },
+  nume: { ...T.titluMare },
+
+  reluare: { backgroundColor: culori.accentStins },
+  reluareRand: { alignItems: 'center', flexDirection: 'row', gap: spatii.m },
+  reluareTitlu: { color: culori.text, fontSize: 14.5, fontWeight: '800' },
+  reluareSub: { color: culori.textSecundar, fontSize: 12.5, marginTop: 2 },
+
+  calendar: { paddingHorizontal: spatii.m, paddingVertical: spatii.m },
+  zile: { flexDirection: 'row', justifyContent: 'space-between' },
+  ziCol: { alignItems: 'center', flex: 1, gap: 6 },
+  ziLitera: { color: culori.textTertiar, fontSize: 11, fontWeight: '700' },
+  ziLiteraAzi: { color: culori.accent },
+  ziCerc: {
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+    borderRadius: raze.pastila,
+    height: 34,
+    justifyContent: 'center',
+    width: 34,
+  },
+  ziCercPlan: { backgroundColor: culori.camp },
+  ziCercFacut: { backgroundColor: culori.accent },
+  ziCercAzi: { borderColor: culori.accent, borderWidth: 1.5 },
+  ziNumar: { color: culori.textTertiar, fontSize: 13.5, fontWeight: '700' },
+  ziNumarPlan: { color: culori.text },
+  ziNumarAzi: { color: culori.text },
+  punct: { backgroundColor: 'transparent', borderRadius: 3, height: 4, width: 4 },
+  punctPlin: { backgroundColor: culori.accent },
+
+  sectiune: { gap: spatii.m },
+  sectiuneTitlu: { ...T.sectiune },
+
+  cardAzi: { overflow: 'hidden', padding: 0, ...umbra },
+  poza: { backgroundColor: culori.camp, height: 168, width: '100%' },
+  pozaGoala: { alignItems: 'center', justifyContent: 'center' },
+  cardAziBody: { gap: spatii.m, padding: spatii.l },
+  cardAziTitlu: { ...T.titlu },
+  etichete: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  meta: { flexDirection: 'row', flexWrap: 'wrap', gap: spatii.l },
+  metaItem: { alignItems: 'center', flexDirection: 'row', gap: 5 },
+  metaText: { color: culori.textSecundar, fontSize: 13, fontWeight: '600' },
+  butonAzi: { marginTop: spatii.xs },
+
+  odihna: { alignItems: 'center', gap: spatii.s },
+  odihnaCerc: {
+    alignItems: 'center',
+    backgroundColor: culori.accentStins,
+    borderRadius: raze.pastila,
+    height: 52,
+    justifyContent: 'center',
+    width: 52,
+  },
+  odihnaTitlu: { ...T.sectiune },
+  odihnaText: {
+    color: culori.textSecundar,
+    fontSize: 13.5,
+    lineHeight: 19,
+    textAlign: 'center',
+  },
+  odihnaButon: { marginTop: spatii.s, paddingHorizontal: spatii.xl },
+
+  progresRand: {
+    alignItems: 'center',
     flexDirection: 'row',
-    gap: 12,
-    marginBottom: 10,
-    padding: 10,
+    justifyContent: 'space-between',
+    marginBottom: spatii.m,
   },
-  randApasat: { backgroundColor: C.cardApasat },
-  poza: {
-    backgroundColor: C.cardApasat,
-    borderRadius: R.mic,
-    height: 68,
-    width: 88,
+  progresText: { color: culori.text, fontSize: 14.5, fontWeight: '700' },
+  progresProcent: { color: culori.accent, fontSize: 15, fontWeight: '800' },
+  cifre: { flexDirection: 'row', marginTop: spatii.l },
+  cifra: { alignItems: 'center', flex: 1, gap: 3 },
+  cifraValoare: { color: culori.text, fontSize: 16, fontWeight: '800' },
+  cifraEticheta: { color: culori.textTertiar, fontSize: 11.5, fontWeight: '600' },
+  separator: { backgroundColor: culori.margine, width: 1 },
+
+  douaCarduri: { flexDirection: 'row', gap: spatii.m },
+  miniEticheta: { color: culori.textTertiar, fontSize: 11.5, fontWeight: '700' },
+  miniTitlu: { color: culori.text, fontSize: 14.5, fontWeight: '800', marginTop: 6 },
+  miniSub: { color: culori.textSecundar, fontSize: 12.5, marginTop: 3 },
+
+  rapide: { flexDirection: 'row', flexWrap: 'wrap', gap: spatii.m },
+  rapid: {
+    alignItems: 'center',
+    backgroundColor: culori.card,
+    borderRadius: raze.mare,
+    gap: spatii.s,
+    paddingHorizontal: spatii.s,
+    paddingVertical: spatii.l,
+    width: '30.5%',
   },
-  randText: { flex: 1, gap: 3 },
-  nume: { color: C.text, fontSize: 15, fontWeight: '700' },
-  meta: { color: C.textSecundar, fontSize: 12.5 },
-  etichete: { flexDirection: 'row', gap: 6, marginTop: 2 },
-  eticheta: {
-    backgroundColor: C.cardApasat,
-    borderRadius: 6,
-    color: C.textSecundar,
-    fontSize: 10.5,
-    overflow: 'hidden',
-    paddingHorizontal: 7,
-    paddingVertical: 3,
+  rapidCerc: {
+    alignItems: 'center',
+    backgroundColor: culori.accentStins,
+    borderRadius: raze.pastila,
+    height: 42,
+    justifyContent: 'center',
+    width: 42,
   },
-  gol: { color: C.textSecundar, paddingTop: 40, textAlign: 'center' },
+  rapidText: {
+    color: culori.textSecundar,
+    fontSize: 11.5,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
 });

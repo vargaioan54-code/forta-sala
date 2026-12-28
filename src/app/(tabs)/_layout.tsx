@@ -1,52 +1,42 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
+import { ColorValue, Platform } from 'react-native';
 
-import { C } from '@/constants/culori';
+import { culori } from '@/tema';
 
-export default function TabsLayout() {
+const icona =
+  (nume: keyof typeof Ionicons.glyphMap) =>
+  ({ color, size }: { color: ColorValue; size: number }) => (
+    <Ionicons name={nume} size={size} color={color as string} />
+  );
+
+export default function AsezareTaburi() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: C.fundal },
-        headerTintColor: C.text,
-        headerShadowVisible: false,
-        sceneStyle: { backgroundColor: C.fundal },
+        headerShown: false,
+        tabBarActiveTintColor: culori.accent,
+        tabBarInactiveTintColor: culori.textTertiar,
         tabBarStyle: {
-          backgroundColor: C.card,
-          borderTopColor: C.margine,
-          height: 62,
-          paddingTop: 6,
+          backgroundColor: culori.card,
+          borderTopColor: culori.margine,
+          borderTopWidth: 1,
+          height: Platform.OS === 'web' ? 64 : 88,
+          paddingBottom: Platform.OS === 'web' ? 8 : 28,
+          paddingTop: 8,
         },
-        tabBarActiveTintColor: C.accent,
-        tabBarInactiveTintColor: C.textSecundar,
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
+        sceneStyle: { backgroundColor: culori.fundal },
       }}>
+      <Tabs.Screen name="index" options={{ title: 'Acasă', tabBarIcon: icona('home') }} />
+      <Tabs.Screen name="plan" options={{ title: 'Plan', tabBarIcon: icona('calendar') }} />
       <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Exerciții',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="barbell" color={color as string} size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="jurnal"
-        options={{
-          title: 'Jurnal',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="journal" color={color as string} size={size} />
-          ),
-        }}
+        name="exercitii"
+        options={{ title: 'Exerciții', tabBarIcon: icona('barbell') }}
       />
       <Tabs.Screen
         name="progres"
-        options={{
-          title: 'Progres',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="trending-up" color={color as string} size={size} />
-          ),
-        }}
+        options={{ title: 'Progres', tabBarIcon: icona('stats-chart') }}
       />
     </Tabs>
   );
