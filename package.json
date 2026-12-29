@@ -46,7 +46,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "build:pwa": "expo export --platform web && node scripts/pwa-patch.mjs"
+    "build:pwa": "expo export --platform web && node scripts/pwa-manifest.mjs && node scripts/pwa-patch.mjs"
   },
   "private": true
 }

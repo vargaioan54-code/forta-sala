@@ -4,6 +4,13 @@
 // „Add to Home Screen" pe iPhone. Rulează: node scripts/pwa-patch.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
+// Citim baseUrl-ul configurat în Expo ca toate căile absolute să fie corecte
+// indiferent unde e găzduită aplicația (GitHub Pages pe subpath vs. Netlify la
+// rădăcină).
+const config = JSON.parse(readFileSync('app.json', 'utf8'));
+const BAZA = (config.expo?.experiments?.baseUrl ?? '').replace(/\/$/, '');
+const p = (cale) => `${BAZA}${cale}`;
+
 const cale = 'dist/index.html';
 let html = readFileSync(cale, 'utf8');
 
@@ -12,8 +19,8 @@ const injectat = `
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FORȚĂ">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="${p('/apple-touch-icon.png')}">
+  <link rel="manifest" href="${p('/manifest.webmanifest')}">
   <style>
     /* Fără pinch-zoom și fără double-tap-zoom — aplicația nu e o pagină web. */
     html, body, #root { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
@@ -23,7 +30,7 @@ const injectat = `
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('/sw.js').catch(function () {});
+        navigator.serviceWorker.register('${p('/sw.js')}', { scope: '${BAZA || '/'}/' }).catch(function () {});
       });
     }
     // Blocăm gesturile de zoom chiar și acolo unde iOS ignoră user-scalable=no.
