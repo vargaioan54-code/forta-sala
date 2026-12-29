@@ -22,7 +22,16 @@
     },
     "web": {
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "name": "FORȚĂ",
+      "shortName": "FORȚĂ",
+      "description": "Asistent personal de sală — plan, antrenament, progres.",
+      "themeColor": "#B8F525",
+      "backgroundColor": "#101113",
+      "display": "standalone",
+      "orientation": "portrait",
+      "lang": "ro",
+      "startUrl": "/"
     },
     "plugins": [
       "expo-router",
