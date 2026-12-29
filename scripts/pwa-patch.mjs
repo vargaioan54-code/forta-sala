@@ -14,12 +14,21 @@ const injectat = `
   <meta name="apple-mobile-web-app-title" content="FORȚĂ">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    /* Fără pinch-zoom și fără double-tap-zoom — aplicația nu e o pagină web. */
+    html, body, #root { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+    /* Safari iOS mărește automat la focus pe input cu font < 16px; forțăm 16+. */
+    input, textarea, select { font-size: 16px; }
+  </style>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('/sw.js').catch(function () {});
       });
     }
+    // Blocăm gesturile de zoom chiar și acolo unde iOS ignoră user-scalable=no.
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
   </script>
 `;
 
@@ -28,6 +37,12 @@ const injectat = `
 html = html.replace(
   /<meta name="theme-color"[^>]*>/,
   '<meta name="theme-color" content="#101113">',
+);
+
+// Viewport-ul implicit al Expo permite pinch-zoom. Îl înlocuim.
+html = html.replace(
+  /<meta name="viewport"[^>]*>/,
+  '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">',
 );
 
 if (!html.includes('apple-mobile-web-app-capable')) {
